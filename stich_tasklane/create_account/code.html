@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an account — Tasklane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#114B5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0C3A4A',
+        'primary-soft': '#E0EDF1',
+        'background': '#F4F7F8',
+        'surface': '#FFFFFF',
+        'on-surface': '#15242B',
+        'on-surface-muted': '#53646C',
+        'border': '#DCE4E7',
+        'outline': '#74858D',
+        'todo': '#45555D',
+        'todo-soft': '#E8EDEF',
+        'in-progress': '#1D4FB8',
+        'in-progress-soft': '#E4ECFB',
+        'in-review': '#855400',
+        'in-review-soft': '#FDF0D5',
+        'done': '#1B6B3A',
+        'done-soft': '#E1F3E7',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FBE8E6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] bg-background flex flex-col items-center justify-center p-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-[400px] flex flex-col items-center gap-lg">
+      <header class="text-center">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tasklane</span>
+      </header>
+
+      <section aria-labelledby="register-heading" class="w-full bg-surface border border-border rounded-lg p-lg flex flex-col gap-lg">
+        <h1 id="register-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create an account</h1>
+
+        <form class="flex flex-col gap-md" novalidate>
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full name</span>
+            <input type="text" name="fullName" autocomplete="name" value="Raka Pratama" placeholder="Enter your full name" class="h-[40px] px-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+          </label>
+
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email</span>
+            <input type="email" name="email" autocomplete="email" value="raka@tasklane.app" placeholder="name@company.com" class="h-[40px] px-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+          </label>
+
+          <!-- COMPONENT: input-field-password -->
+          <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs">
+            <label for="register-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="register-password" type="password" name="password" value="••••••••••" autocomplete="new-password" aria-describedby="register-password-hint" class="w-full h-[40px] pl-[12px] pr-[44px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+              <button type="button" data-toggle-password="register-password" aria-label="Show password" aria-pressed="false" class="absolute right-xs inline-flex items-center justify-center w-[32px] h-[32px] rounded-sm text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="register-password-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">At least 8 characters</span>
+          </div>
+
+          <!-- COMPONENT: input-field-error -->
+          <div data-component-id="input-field-error" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs">
+            <label for="register-confirm-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Confirm password</label>
+            <div class="relative flex items-center">
+              <input id="register-confirm-password" type="password" name="confirmPassword" value="••••••••" autocomplete="new-password" aria-invalid="true" aria-describedby="register-confirm-password-error" class="w-full h-[40px] pl-[12px] pr-[44px] rounded-md bg-surface text-on-surface font-body text-body-md border border-error focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 focus:border-error">
+              <button type="button" data-toggle-password="register-confirm-password" aria-label="Show password" aria-pressed="false" class="absolute right-xs inline-flex items-center justify-center w-[32px] h-[32px] rounded-sm text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="register-confirm-password-error" role="alert" class="inline-flex items-center gap-xs text-error">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Passwords don&#39;t match.</span>
+            </span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center h-[40px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 mt-xs">
+            <span data-design-text-token="label-md">Create account</span>
+          </button>
+        </form>
+
+        <p class="text-center font-body text-body-md text-on-surface-muted">
+          <span data-design-text-token="body-md">Already have an account?</span>
+          <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline ml-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">Log in</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var toggles = document.querySelectorAll('[data-toggle-password]');
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-toggle-password');
+          var input = document.getElementById(targetId);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (!input || !icon) return;
+          var isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', String(isHidden));
+          btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+          icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

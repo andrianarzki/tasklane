@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix login redirect on expired session — Tasklane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#114B5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0C3A4A',
+        'primary-soft': '#E0EDF1',
+        'background': '#F4F7F8',
+        'surface': '#FFFFFF',
+        'on-surface': '#15242B',
+        'on-surface-muted': '#53646C',
+        'border': '#DCE4E7',
+        'outline': '#74858D',
+        'todo': '#45555D',
+        'todo-soft': '#E8EDEF',
+        'in-progress': '#1D4FB8',
+        'in-progress-soft': '#E4ECFB',
+        'in-review': '#855400',
+        'in-review-soft': '#FDF0D5',
+        'done': '#1B6B3A',
+        'done-soft': '#E1F3E7',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FBE8E6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar (64px) -->
+    <header class="h-[64px] bg-surface border-b border-border shrink-0">
+      <div class="max-w-[1280px] mx-auto px-xl h-full flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-xl">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tasklane</span>
+
+          <nav aria-label="Primary" class="flex items-center gap-xs">
+            <a href="#" aria-current="page" class="inline-flex items-center h-[36px] px-[12px] rounded-md bg-primary-soft text-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Tasks</span>
+            </a>
+            <a href="#" class="inline-flex items-center h-[36px] px-[12px] rounded-md text-on-surface-muted hover:bg-background hover:text-on-surface font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Event tracking</span>
+            </a>
+          </nav>
+        </div>
+
+        <button type="button" aria-label="Account menu for Dewi Lestari" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-primary-soft text-primary font-label text-label-sm hover:bg-primary/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-sm">DL</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-xl">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-lg">
+        <!-- Contextual Header -->
+        <header class="flex flex-col gap-sm">
+          <div>
+            <a href="#" class="inline-flex items-center gap-xs text-primary font-label text-label-md hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Back to tasks</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-start justify-between gap-md">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance max-w-[760px]">Fix login redirect on expired session</h1>
+
+            <div class="flex items-center gap-sm shrink-0">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-[40px] px-md rounded-md bg-surface text-on-surface border border-border font-label text-label-md hover:bg-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-md">Edit</span>
+              </button>
+
+              <!-- COMPONENT: button-tertiary -->
+              <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center h-[40px] px-md rounded-md bg-transparent text-error font-label text-label-md hover:bg-error-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2">
+                <span data-design-text-token="label-md">Delete</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Two Columns: Main (Left) + Properties (Right, 300px) -->
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-xl items-start">
+          <!-- Left Column: Description & Comments -->
+          <div class="flex flex-col gap-xl min-w-0">
+            <!-- Description -->
+            <section aria-label="Task description" class="bg-surface border border-border rounded-lg p-lg">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty max-w-prose">
+                When a session expires, people land on a blank page after logging in again. Send them back to the page they were on.
+              </p>
+            </section>
+
+            <!-- Comments -->
+            <section aria-labelledby="comments-heading" class="flex flex-col gap-lg">
+              <h2 id="comments-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Comments (3)</h2>
+
+              <div class="bg-surface border border-border rounded-lg divide-y divide-border">
+                <!-- Comment 1 -->
+                <article class="p-lg flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <div class="flex items-center gap-sm">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-full bg-primary-soft text-primary font-label text-label-sm">RP</span>
+                      <div class="flex items-baseline gap-sm">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Raka Pratama</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Member</span>
+                      </div>
+                    </div>
+                    <time datetime="2026-12-28T14:10" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">28 Dec 2026, 14:10</time>
+                  </div>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty max-w-prose pl-[40px]">
+                    Reproduced this on the task detail route. When the token expires, the router drops the return path query parameter before redirecting to login.
+                  </p>
+                </article>
+
+                <!-- Comment 2 -->
+                <article class="p-lg flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <div class="flex items-center gap-sm">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-full bg-primary-soft text-primary font-label text-label-sm">SW</span>
+                      <div class="flex items-baseline gap-sm">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sari Wulandari</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Manager</span>
+                      </div>
+                    </div>
+                    <time datetime="2026-12-28T16:45" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">28 Dec 2026, 16:45</time>
+                  </div>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty max-w-prose pl-[40px]">
+                    Let&#39;s validate the redirect target against internal routes only so we don&#39;t allow open redirects.
+                  </p>
+                </article>
+
+                <!-- Comment 3 -->
+                <article class="p-lg flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <div class="flex items-center gap-sm">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-full bg-primary-soft text-primary font-label text-label-sm">DL</span>
+                      <div class="flex items-baseline gap-sm">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Dewi Lestari</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Admin</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-md">
+                      <time datetime="2026-12-29T09:15" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">29 Dec 2026, 09:15</time>
+                    </div>
+                  </div>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty max-w-prose pl-[40px]">
+                    Agreed. Also check that deep links with active task filters stay intact after signing back in.
+                  </p>
+                </article>
+              </div>
+
+              <!-- Add Comment Form -->
+              <form class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+                <label for="new-comment" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Add a comment</label>
+                <textarea id="new-comment" rows="3" placeholder="Write a comment..." class="w-full p-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"></textarea>
+                <div class="flex justify-end">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center h-[40px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    <span data-design-text-token="label-md">Add comment</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- Right Column: Properties (300px) -->
+          <aside aria-label="Task properties" class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+            <dl class="flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Status</dt>
+                <dd class="relative">
+                  <button id="status-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" class="inline-flex items-center gap-xs px-[12px] py-xs rounded-full bg-in-progress-soft text-in-progress font-label text-label-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    <span id="status-chip-label" data-design-text-token="label-sm">In progress</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                  </button>
+                </dd>
+              </div>
+
+              <div class="border-t border-border pt-md flex items-center justify-between gap-sm">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Priority</dt>
+                <dd>
+                  <span class="inline-flex items-center gap-xs text-error font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+                    <span data-design-text-token="label-sm">Urgent</span>
+                  </span>
+                </dd>
+              </div>
+
+              <div class="border-t border-border pt-md flex items-center justify-between gap-sm">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Assignee</dt>
+                <dd class="inline-flex items-center gap-sm">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[24px] h-[24px] rounded-full bg-primary-soft text-primary font-label text-label-sm">RP</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Raka Pratama</span>
+                </dd>
+              </div>
+
+              <div class="border-t border-border pt-md flex items-center justify-between gap-sm">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Due date</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">4 Jan 2027</dd>
+              </div>
+
+              <div class="border-t border-border pt-md flex items-center justify-between gap-sm">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Created by</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dewi Lestari</dd>
+              </div>
+
+              <div class="border-t border-border pt-md flex items-center justify-between gap-sm">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Last updated</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">29 Dec 2026</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

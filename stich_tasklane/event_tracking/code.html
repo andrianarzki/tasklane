@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event tracking — Tasklane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#114B5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0C3A4A',
+        'primary-soft': '#E0EDF1',
+        'background': '#F4F7F8',
+        'surface': '#FFFFFF',
+        'on-surface': '#15242B',
+        'on-surface-muted': '#53646C',
+        'border': '#DCE4E7',
+        'outline': '#74858D',
+        'todo': '#45555D',
+        'todo-soft': '#E8EDEF',
+        'in-progress': '#1D4FB8',
+        'in-progress-soft': '#E4ECFB',
+        'in-review': '#855400',
+        'in-review-soft': '#FDF0D5',
+        'done': '#1B6B3A',
+        'done-soft': '#E1F3E7',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FBE8E6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar (64px) -->
+    <header class="h-[64px] bg-surface border-b border-border shrink-0">
+      <div class="max-w-[1280px] mx-auto px-xl h-full flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-xl">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tasklane</span>
+
+          <nav aria-label="Primary" class="flex items-center gap-xs">
+            <a href="#" class="inline-flex items-center h-[36px] px-[12px] rounded-md text-on-surface-muted hover:bg-background hover:text-on-surface font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Tasks</span>
+            </a>
+            <a href="#" aria-current="page" class="inline-flex items-center h-[36px] px-[12px] rounded-md bg-primary-soft text-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Event tracking</span>
+            </a>
+          </nav>
+        </div>
+
+        <button type="button" aria-label="Account menu for Dewi Lestari" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-primary-soft text-primary font-label text-label-sm hover:bg-primary/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-sm">DL</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-xl">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-xl">
+        <header>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Event tracking</h1>
+        </header>
+
+        <!-- Section 1: Verify tracking -->
+        <section aria-labelledby="verify-heading" class="bg-surface border border-border rounded-lg p-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-lg items-center">
+            <div class="flex flex-col items-start gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 id="verify-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Verify tracking</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Send a test event and check that it was stored.</p>
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-[40px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-md">Send test event</span>
+              </button>
+            </div>
+
+            <!-- Three completed steps -->
+            <ol aria-label="Latest test event status" class="flex flex-col sm:flex-row items-start sm:items-center gap-md bg-background border border-border rounded-lg p-md">
+              <li class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-done shrink-0" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Sent from browser</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">10:42:07</span>
+                </div>
+              </li>
+
+              <li aria-hidden="true" class="hidden sm:block w-[16px] h-[1px] bg-border"></li>
+
+              <li class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-done shrink-0" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Received by API</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">10:42:07</span>
+                </div>
+              </li>
+
+              <li aria-hidden="true" class="hidden sm:block w-[16px] h-[1px] bg-border"></li>
+
+              <li class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-done shrink-0" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Stored in database</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">10:42:08</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Section 2: Event log -->
+        <section aria-labelledby="event-log-heading" class="flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <h2 id="event-log-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Event log</h2>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <button type="button" class="inline-flex items-center gap-xs h-[40px] px-[12px] rounded-md bg-surface text-on-surface border border-outline font-body text-body-md hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="body-md">Event name</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </button>
+
+              <button type="button" class="inline-flex items-center gap-xs h-[40px] px-[12px] rounded-md bg-surface text-on-surface border border-outline font-body text-body-md hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="body-md">User</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </button>
+
+              <button type="button" class="inline-flex items-center gap-xs h-[40px] px-[12px] rounded-md bg-surface text-on-surface border border-outline font-body text-body-md hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="body-md">Date range</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Event Log Table -->
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-background">
+                    <th scope="col" class="w-[44px] px-sm py-[12px]">
+                      <span class="sr-only">Expand</span>
+                    </th>
+                    <th scope="col" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Time</span>
+                    </th>
+                    <th scope="col" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Event</span>
+                    </th>
+                    <th scope="col" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">User</span>
+                    </th>
+                    <th scope="col" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Page</span>
+                    </th>
+                    <th scope="col" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Details</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <!-- Row 1 (Expanded) -->
+                  <tr class="h-[56px] bg-primary-soft/30">
+                    <td class="px-sm text-center">
+                      <button type="button" aria-expanded="true" aria-label="Collapse test_event payload" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-primary hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_less</span>
+                      </button>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                      <span data-design-text-token="body-md">10:42:08</span>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-label text-label-md text-on-surface">
+                      <code data-design-text-token="label-md" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">test_event</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Dewi Lestari</span>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">
+                      <code data-design-text-token="body-md" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">/events</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">
+                      <span data-design-text-token="body-md">source: verify_panel</span>
+                    </td>
+                  </tr>
+                  <!-- Expanded JSON Payload Row -->
+                  <tr class="bg-background">
+                    <td colspan="6" class="px-xl py-md">
+                      <div class="bg-surface border border-border rounded-md p-md">
+                        <pre class="text-on-surface font-body text-body-md overflow-x-auto"><code data-design-text-token="body-md" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">{
+  &#34;event_id&#34;: &#34;evt_01JGB9W8K2P4N7M3Q5&#34;,
+  &#34;event&#34;: &#34;test_event&#34;,
+  &#34;timestamp&#34;: &#34;2026-12-29T10:42:08.114Z&#34;,
+  &#34;user&#34;: { &#34;id&#34;: &#34;usr_dewi&#34;, &#34;name&#34;: &#34;Dewi Lestari&#34;, &#34;role&#34;: &#34;Admin&#34; },
+  &#34;page&#34;: &#34;/events&#34;,
+  &#34;properties&#34;: { &#34;source&#34;: &#34;verify_panel&#34;, &#34;status&#34;: &#34;stored&#34; }
+}</code></pre>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2 -->
+                  <tr class="h-[56px] hover:bg-background transition-colors">
+                    <td class="px-sm text-center">
+                      <button type="button" aria-expanded="false" aria-label="Expand task_status_changed payload" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+                      </button>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">10:41:30</td>
+                    <td class="px-md whitespace-nowrap font-label text-label-md text-on-surface">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">task_status_changed</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">Raka Pratama</td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">/tasks/128</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">to_do → in_progress</td>
+                  </tr>
+
+                  <!-- Row 3 -->
+                  <tr class="h-[56px] hover:bg-background transition-colors">
+                    <td class="px-sm text-center">
+                      <button type="button" aria-expanded="false" aria-label="Expand comment_added payload" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+                      </button>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">10:40:12</td>
+                    <td class="px-md whitespace-nowrap font-label text-label-md text-on-surface">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">comment_added</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">Sari Wulandari</td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">/tasks/128</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">comment_id: 512</td>
+                  </tr>
+
+                  <!-- Row 4 -->
+                  <tr class="h-[56px] hover:bg-background transition-colors">
+                    <td class="px-sm text-center">
+                      <button type="button" aria-expanded="false" aria-label="Expand task_filter_applied payload" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+                      </button>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">10:38:55</td>
+                    <td class="px-md whitespace-nowrap font-label text-label-md text-on-surface">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">task_filter_applied</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">Bima Santoso</td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">/tasks</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">status: in_review</td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr class="h-[56px] hover:bg-background transition-colors">
+                    <td class="px-sm text-center">
+                      <button type="button" aria-expanded="false" aria-label="Expand task_created payload" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+                      </button>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">10:37:20</td>
+                    <td class="px-md whitespace-nowrap font-label text-label-md text-on-surface">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">task_created</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">Dewi Lestari</td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">/tasks</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">task_id: 131</td>
+                  </tr>
+
+                  <!-- Row 6 -->
+                  <tr class="h-[56px] hover:bg-background transition-colors">
+                    <td class="px-sm text-center">
+                      <button type="button" aria-expanded="false" aria-label="Expand user_logged_in payload" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+                      </button>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">10:36:02</td>
+                    <td class="px-md whitespace-nowrap font-label text-label-md text-on-surface">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">user_logged_in</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">Dewi Lestari</td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">
+                      <code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">/login</code>
+                    </td>
+                    <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted">method: password</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Footer -->
+            <footer class="flex flex-wrap items-center justify-between gap-md px-md py-[12px] border-t border-border bg-surface">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">1–6 of 214 events</span>
+
+              <nav aria-label="Pagination" class="flex items-center gap-xs">
+                <button type="button" disabled aria-label="Previous page" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted opacity-40 cursor-not-allowed">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                </button>
+                <button type="button" aria-current="page" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md bg-primary-soft text-primary font-label text-label-sm tabular-nums">1</button>
+                <button type="button" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background font-label text-label-sm tabular-nums">2</button>
+                <button type="button" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background font-label text-label-sm tabular-nums">3</button>
+                <span class="px-xs text-label-sm text-on-surface-muted">…</span>
+                <button type="button" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background font-label text-label-sm tabular-nums">36</button>
+                <button type="button" aria-label="Next page" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </nav>
+            </footer>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

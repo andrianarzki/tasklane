@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix login redirect on expired session — Tasklane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#114B5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0C3A4A',
+        'primary-soft': '#E0EDF1',
+        'background': '#F4F7F8',
+        'surface': '#FFFFFF',
+        'on-surface': '#15242B',
+        'on-surface-muted': '#53646C',
+        'border': '#DCE4E7',
+        'outline': '#74858D',
+        'todo': '#45555D',
+        'todo-soft': '#E8EDEF',
+        'in-progress': '#1D4FB8',
+        'in-progress-soft': '#E4ECFB',
+        'in-review': '#855400',
+        'in-review-soft': '#FDF0D5',
+        'done': '#1B6B3A',
+        'done-soft': '#E1F3E7',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FBE8E6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[884px] bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="bg-surface border-b border-border px-sm py-xs flex items-center justify-between sticky top-0 z-20">
+      <a href="#" aria-label="Back to tasks" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md text-on-surface hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="relative">
+        <button id="more-menu-btn" type="button" aria-label="Task actions" aria-haspopup="menu" aria-expanded="false" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md text-on-surface hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+        </button>
+
+        <div id="more-menu" role="menu" hidden class="absolute right-0 mt-xs w-[160px] bg-surface border border-border rounded-md shadow-[0_4px_12px_rgba(21,36,43,0.12)] py-xs z-30">
+          <button type="button" role="menuitem" class="w-full flex items-center gap-sm px-[12px] h-[44px] text-left font-label text-label-md text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md">Edit</span>
+          </button>
+          <button type="button" role="menuitem" class="w-full flex items-center gap-sm px-[12px] h-[44px] text-left font-label text-label-md text-error hover:bg-error-soft">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-md">Delete</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Single Column Content -->
+    <main class="flex-1 flex flex-col gap-lg p-md pb-[88px]">
+      <!-- 1. Title -->
+      <section class="flex flex-col items-start gap-sm">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Fix login redirect on expired session</h1>
+
+        <!-- 2. Status chip (tappable to change) -->
+        <button type="button" aria-haspopup="menu" aria-expanded="false" class="inline-flex items-center gap-xs px-[12px] py-xs min-h-[36px] rounded-full bg-in-progress-soft text-in-progress font-label text-label-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-sm">In progress</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+        </button>
+      </section>
+
+      <!-- 3. Compact Property List -->
+      <section aria-label="Task properties" class="bg-surface border border-border rounded-lg px-md py-[12px]">
+        <dl class="divide-y divide-border">
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Priority</dt>
+            <dd>
+              <span class="inline-flex items-center gap-xs text-error font-label text-label-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+                <span data-design-text-token="label-sm">Urgent</span>
+              </span>
+            </dd>
+          </div>
+
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Assignee</dt>
+            <dd class="inline-flex items-center gap-sm">
+              <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[24px] h-[24px] rounded-full bg-primary-soft text-primary font-label text-label-sm">RP</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Raka Pratama</span>
+            </dd>
+          </div>
+
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Due date</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">4 Jan 2027</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 4. Description -->
+      <section aria-label="Description" class="bg-surface border border-border rounded-lg p-md">
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+          When a session expires, people land on a blank page after logging in again. Send them back to the page they were on.
+        </p>
+      </section>
+
+      <!-- 5. Comments -->
+      <section aria-labelledby="mobile-comments-heading" class="flex flex-col gap-sm">
+        <h2 id="mobile-comments-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Comments (3)</h2>
+
+        <div class="bg-surface border border-border rounded-lg divide-y divide-border">
+          <!-- Comment 1 -->
+          <article class="p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-full bg-primary-soft text-primary font-label text-label-sm">RP</span>
+                <div class="flex items-baseline gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Raka Pratama</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Member</span>
+                </div>
+              </div>
+              <time datetime="2026-12-28T14:10" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">28 Dec, 14:10</time>
+            </div>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              Reproduced this on the task detail route. When the token expires, the router drops the return path query parameter before redirecting to login.
+            </p>
+          </article>
+
+          <!-- Comment 2 -->
+          <article class="p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-full bg-primary-soft text-primary font-label text-label-sm">SW</span>
+                <div class="flex items-baseline gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sari Wulandari</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Manager</span>
+                </div>
+              </div>
+              <time datetime="2026-12-28T16:45" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">28 Dec, 16:45</time>
+            </div>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              Let&#39;s validate the redirect target against internal routes only so we don&#39;t allow open redirects.
+            </p>
+          </article>
+
+          <!-- Comment 3 -->
+          <article class="p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-full bg-primary-soft text-primary font-label text-label-sm">DL</span>
+                <div class="flex items-baseline gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Dewi Lestari</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Admin</span>
+                </div>
+              </div>
+              <time datetime="2026-12-29T09:15" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">29 Dec, 09:15</time>
+            </div>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              Agreed. Also check that deep links with active task filters stay intact after signing back in.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Comment Bar -->
+    <form class="fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-border px-md py-[12px] flex items-center gap-sm">
+      <input type="text" aria-label="Add a comment" placeholder="Write a comment..." class="flex-1 min-w-0 h-[44px] px-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+      <button type="submit" aria-label="Send comment" class="inline-flex items-center justify-center w-[44px] h-[44px] shrink-0 rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+      </button>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('more-menu-btn');
+      var menu = document.getElementById('more-menu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function () {
+        var isOpen = !menu.hasAttribute('hidden');
+        if (isOpen) {
+          menu.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+        } else {
+          menu.removeAttribute('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

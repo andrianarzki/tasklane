@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks — Tasklane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#114B5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0C3A4A',
+        'primary-soft': '#E0EDF1',
+        'background': '#F4F7F8',
+        'surface': '#FFFFFF',
+        'on-surface': '#15242B',
+        'on-surface-muted': '#53646C',
+        'border': '#DCE4E7',
+        'outline': '#74858D',
+        'todo': '#45555D',
+        'todo-soft': '#E8EDEF',
+        'in-progress': '#1D4FB8',
+        'in-progress-soft': '#E4ECFB',
+        'in-review': '#855400',
+        'in-review-soft': '#FDF0D5',
+        'done': '#1B6B3A',
+        'done-soft': '#E1F3E7',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FBE8E6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[884px] bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar (56px) -->
+    <header class="h-[56px] bg-surface border-b border-border px-md flex items-center justify-between shrink-0">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tasklane</h1>
+
+      <button type="button" aria-label="Account menu for Dewi Lestari" class="inline-flex items-center justify-center w-[44px] h-[44px] -mr-xs rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-primary-soft text-primary font-label text-label-sm">DL</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-md pt-md pb-[88px]">
+      <!-- Search & Filters -->
+      <section aria-label="Search and filters" class="px-md flex flex-col gap-sm">
+        <div class="relative flex items-center w-full">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-[12px] pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search tasks" placeholder="Search tasks" class="w-full h-[44px] pl-[40px] pr-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+        </div>
+
+        <div class="flex items-center justify-between gap-sm">
+          <button type="button" class="inline-flex items-center justify-center gap-sm h-[44px] px-md rounded-md bg-surface text-on-surface border border-outline font-label text-label-md hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Filters</span>
+            <span data-design-text-token="label-sm" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-xs rounded-full bg-primary-soft text-primary font-label text-label-sm tabular-nums">2</span>
+          </button>
+        </div>
+
+        <!-- Active Filter Chips -->
+        <div class="flex flex-wrap items-center gap-sm pt-xs">
+          <!-- COMPONENT: chip-input -->
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-xs pl-[12px] pr-xs py-xs rounded-full bg-primary-soft text-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">In progress</span>
+            <button type="button" aria-label="Remove In progress filter" class="inline-flex items-center justify-center w-[20px] h-[20px] rounded-full hover:bg-primary hover:text-on-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+
+          <!-- COMPONENT: chip-input -->
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-xs pl-[12px] pr-xs py-xs rounded-full bg-primary-soft text-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">High</span>
+            <button type="button" aria-label="Remove High filter" class="inline-flex items-center justify-center w-[20px] h-[20px] rounded-full hover:bg-primary hover:text-on-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+
+          <button type="button" class="inline-flex items-center h-[32px] px-sm rounded-md text-primary font-label text-label-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm">Clear all</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Result Count & Stacked Task Rows -->
+      <section aria-label="Task list" class="flex flex-col gap-sm">
+        <div class="px-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">2 tasks</span>
+        </div>
+
+        <ul class="bg-surface border-y border-border divide-y divide-border">
+          <!-- Row 1 -->
+          <li>
+            <a href="#" class="block px-md py-md hover:bg-background transition-colors focus-visible:outline-none focus-visible:bg-background">
+              <div class="flex flex-col gap-sm">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface line-clamp-2">Set up indexes for task search</h2>
+
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-in-progress-soft text-in-progress font-label text-label-sm">In progress</span>
+
+                    <span class="inline-flex items-center gap-xs text-on-surface-muted font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+                      <span data-design-text-token="label-sm">High</span>
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">8 Jan 2027</span>
+                    <span title="Sari Wulandari" aria-label="Assigned to Sari Wulandari" data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-full bg-primary-soft text-primary font-label text-label-sm">SW</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <!-- Row 2 -->
+          <li>
+            <a href="#" class="block px-md py-md hover:bg-background transition-colors focus-visible:outline-none focus-visible:bg-background">
+              <div class="flex flex-col gap-sm">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface line-clamp-2">Add rate limiting to log in</h2>
+
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-in-progress-soft text-in-progress font-label text-label-sm">In progress</span>
+
+                    <span class="inline-flex items-center gap-xs text-on-surface-muted font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+                      <span data-design-text-token="label-sm">High</span>
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">14 Jan 2027</span>
+                    <span title="Raka Pratama" aria-label="Assigned to Raka Pratama" data-design-text-token="label-sm" class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-full bg-primary-soft text-primary font-label text-label-sm">RP</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Action -->
+    <div class="fixed bottom-0 inset-x-0 z-20 px-md pb-md flex justify-end pointer-events-none">
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="pointer-events-auto inline-flex items-center justify-center gap-sm h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover shadow-[0_4px_12px_rgba(21,36,43,0.12)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">Create task</span>
+      </button>
+    </div>
+  </div>
+
+
+</body></html>

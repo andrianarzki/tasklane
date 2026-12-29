@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks — Tasklane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#114B5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0C3A4A',
+        'primary-soft': '#E0EDF1',
+        'background': '#F4F7F8',
+        'surface': '#FFFFFF',
+        'on-surface': '#15242B',
+        'on-surface-muted': '#53646C',
+        'border': '#DCE4E7',
+        'outline': '#74858D',
+        'todo': '#45555D',
+        'todo-soft': '#E8EDEF',
+        'in-progress': '#1D4FB8',
+        'in-progress-soft': '#E4ECFB',
+        'in-review': '#855400',
+        'in-review-soft': '#FDF0D5',
+        'done': '#1B6B3A',
+        'done-soft': '#E1F3E7',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FBE8E6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar (64px) -->
+    <header class="h-[64px] bg-surface border-b border-border shrink-0">
+      <div class="max-w-[1280px] mx-auto px-xl h-full flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-xl">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tasklane</span>
+
+          <nav aria-label="Primary" class="flex items-center gap-xs">
+            <a href="#" aria-current="page" class="inline-flex items-center h-[36px] px-[12px] rounded-md bg-primary-soft text-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Tasks</span>
+            </a>
+            <a href="#" class="inline-flex items-center h-[36px] px-[12px] rounded-md text-on-surface-muted hover:bg-background hover:text-on-surface font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Event tracking</span>
+            </a>
+          </nav>
+        </div>
+
+        <button type="button" aria-label="Account menu for Dewi Lestari" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-primary-soft text-primary font-label text-label-sm hover:bg-primary/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-sm">DL</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-xl">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-lg">
+        <!-- Page Header -->
+        <header class="flex items-center justify-between gap-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Tasks</h1>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm h-[40px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Create task</span>
+          </button>
+        </header>
+
+        <!-- Toolbar -->
+        <section aria-label="Task filters" class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm flex-1 min-w-[280px]">
+            <!-- Search -->
+            <div class="relative flex items-center w-full max-w-[280px]">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-[12px] pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" aria-label="Search tasks" placeholder="Search tasks" class="w-full h-[40px] pl-[40px] pr-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+            </div>
+
+            <!-- Filters: Status, Priority, Assignee -->
+            <button type="button" class="inline-flex items-center gap-xs h-[40px] px-[12px] rounded-md bg-surface text-on-surface border border-outline font-body text-body-md hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="body-md">Status</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center gap-xs h-[40px] px-[12px] rounded-md bg-surface text-on-surface border border-outline font-body text-body-md hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="body-md">Priority</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center gap-xs h-[40px] px-[12px] rounded-md bg-surface text-on-surface border border-outline font-body text-body-md hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="body-md">Assignee</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <!-- Sort Menu -->
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Sort</span>
+            <button type="button" class="inline-flex items-center gap-xs h-[40px] px-[12px] rounded-md bg-surface text-on-surface border border-outline font-label text-label-md hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-md">Due date</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Task Table -->
+        <!-- COMPONENT: table-interactive -->
+        <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" aria-label="Tasks" class="bg-surface border border-border rounded-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" aria-sort="none" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                    <span data-design-text-token="label-md">Title</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                    <span data-design-text-token="label-md">Status</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                    <span data-design-text-token="label-md">Priority</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                    <span data-design-text-token="label-md">Assignee</span>
+                  </th>
+                  <th scope="col" aria-sort="ascending" class="px-md py-[12px] font-label text-label-md text-on-surface">
+                    <span class="inline-flex items-center gap-xs">
+                      <span data-design-text-token="label-md">Due date</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                    </span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-md py-[12px] font-label text-label-md text-on-surface-muted">
+                    <span data-design-text-token="label-md">Comments</span>
+                  </th>
+                  <th scope="col" class="w-[56px] px-sm py-[12px]">
+                    <span class="sr-only">Row actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <!-- Row 1 -->
+                <tr class="h-[56px] hover:bg-background transition-colors">
+                  <td class="px-md font-label text-label-md text-on-surface">
+                    <a href="#" data-design-text-token="label-md" class="hover:text-primary focus-visible:outline-none focus-visible:underline">Fix login redirect on expired session</a>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-in-progress-soft text-in-progress font-label text-label-sm">In progress</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span class="inline-flex items-center gap-xs text-error font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+                      <span data-design-text-token="label-sm">Urgent</span>
+                    </span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Raka Pratama</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">4 Jan 2027</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span class="inline-flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                      <span data-design-text-token="body-md">6</span>
+                    </span>
+                  </td>
+                  <td class="px-sm text-right">
+                    <button type="button" aria-label="Actions for Fix login redirect on expired session" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="h-[56px] hover:bg-background transition-colors">
+                  <td class="px-md font-label text-label-md text-on-surface">
+                    <a href="#" data-design-text-token="label-md" class="hover:text-primary focus-visible:outline-none focus-visible:underline">Add pagination to task endpoint</a>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-in-review-soft text-in-review font-label text-label-sm">In review</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span class="inline-flex items-center gap-xs text-on-surface-muted font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+                      <span data-design-text-token="label-sm">High</span>
+                    </span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Sari Wulandari</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">5 Jan 2027</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span class="inline-flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                      <span data-design-text-token="body-md">3</span>
+                    </span>
+                  </td>
+                  <td class="px-sm text-right">
+                    <button type="button" aria-label="Actions for Add pagination to task endpoint" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="h-[56px] hover:bg-background transition-colors">
+                  <td class="px-md font-label text-label-md text-on-surface">
+                    <a href="#" data-design-text-token="label-md" class="hover:text-primary focus-visible:outline-none focus-visible:underline">Write seed data for demo accounts</a>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-todo-soft text-todo font-label text-label-sm">To do</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span class="inline-flex items-center gap-xs text-on-surface-muted font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt_2_bar</span>
+                      <span data-design-text-token="label-sm">Medium</span>
+                    </span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Bima Santoso</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">6 Jan 2027</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span class="inline-flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                      <span data-design-text-token="body-md">0</span>
+                    </span>
+                  </td>
+                  <td class="px-sm text-right">
+                    <button type="button" aria-label="Actions for Write seed data for demo accounts" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr class="h-[56px] hover:bg-background transition-colors">
+                  <td class="px-md font-label text-label-md text-on-surface">
+                    <a href="#" data-design-text-token="label-md" class="hover:text-primary focus-visible:outline-none focus-visible:underline">Validate comment length on the server</a>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-todo-soft text-todo font-label text-label-sm">To do</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span class="inline-flex items-center gap-xs text-on-surface-muted font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt_2_bar</span>
+                      <span data-design-text-token="label-sm">Medium</span>
+                    </span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Raka Pratama</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">7 Jan 2027</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span class="inline-flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                      <span data-design-text-token="body-md">1</span>
+                    </span>
+                  </td>
+                  <td class="px-sm text-right">
+                    <button type="button" aria-label="Actions for Validate comment length on the server" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr class="h-[56px] hover:bg-background transition-colors">
+                  <td class="px-md font-label text-label-md text-on-surface">
+                    <a href="#" data-design-text-token="label-md" class="hover:text-primary focus-visible:outline-none focus-visible:underline">Set up indexes for task search</a>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-in-progress-soft text-in-progress font-label text-label-sm">In progress</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span class="inline-flex items-center gap-xs text-on-surface-muted font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt</span>
+                      <span data-design-text-token="label-sm">High</span>
+                    </span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Sari Wulandari</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">8 Jan 2027</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span class="inline-flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                      <span data-design-text-token="body-md">4</span>
+                    </span>
+                  </td>
+                  <td class="px-sm text-right">
+                    <button type="button" aria-label="Actions for Set up indexes for task search" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 6 -->
+                <tr class="h-[56px] hover:bg-background transition-colors">
+                  <td class="px-md font-label text-label-md text-on-surface">
+                    <a href="#" data-design-text-token="label-md" class="hover:text-primary focus-visible:outline-none focus-visible:underline">Review role permissions with the team</a>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-in-review-soft text-in-review font-label text-label-sm">In review</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span class="inline-flex items-center gap-xs text-on-surface-muted font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt_2_bar</span>
+                      <span data-design-text-token="label-sm">Medium</span>
+                    </span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Dewi Lestari</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">11 Jan 2027</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span class="inline-flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                      <span data-design-text-token="body-md">2</span>
+                    </span>
+                  </td>
+                  <td class="px-sm text-right">
+                    <button type="button" aria-label="Actions for Review role permissions with the team" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 7 -->
+                <tr class="h-[56px] hover:bg-background transition-colors">
+                  <td class="px-md font-label text-label-md text-on-surface">
+                    <a href="#" data-design-text-token="label-md" class="hover:text-primary focus-visible:outline-none focus-visible:underline">Document the events endpoint</a>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-todo-soft text-todo font-label text-label-sm">To do</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span class="inline-flex items-center gap-xs text-on-surface-muted font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt_1_bar</span>
+                      <span data-design-text-token="label-sm">Low</span>
+                    </span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Bima Santoso</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">12 Jan 2027</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span class="inline-flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                      <span data-design-text-token="body-md">0</span>
+                    </span>
+                  </td>
+                  <td class="px-sm text-right">
+                    <button type="button" aria-label="Actions for Document the events endpoint" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 8 -->
+                <tr class="h-[56px] hover:bg-background transition-colors">
+                  <td class="px-md font-label text-label-md text-on-surface">
+                    <a href="#" data-design-text-token="label-md" class="hover:text-primary focus-visible:outline-none focus-visible:underline">Update mobile navigation labels</a>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-[12px] py-xs rounded-full bg-done-soft text-done font-label text-label-sm">Done</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap">
+                    <span class="inline-flex items-center gap-xs text-on-surface-muted font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">signal_cellular_alt_1_bar</span>
+                      <span data-design-text-token="label-sm">Low</span>
+                    </span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Raka Pratama</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">13 Jan 2027</span>
+                  </td>
+                  <td class="px-md whitespace-nowrap font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span class="inline-flex items-center gap-xs">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                      <span data-design-text-token="body-md">5</span>
+                    </span>
+                  </td>
+                  <td class="px-sm text-right">
+                    <button type="button" aria-label="Actions for Update mobile navigation labels" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-border/40 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <footer class="flex flex-wrap items-center justify-between gap-md px-md py-[12px] border-t border-border bg-surface">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">1–8 of 48 tasks</span>
+
+            <nav aria-label="Pagination" class="flex items-center gap-xs">
+              <button type="button" disabled aria-label="Previous page" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted opacity-40 cursor-not-allowed">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" aria-current="page" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md bg-primary-soft text-primary font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background font-label text-label-sm tabular-nums">2</button>
+              <button type="button" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background font-label text-label-sm tabular-nums">3</button>
+              <button type="button" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background font-label text-label-sm tabular-nums">4</button>
+              <button type="button" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background font-label text-label-sm tabular-nums">5</button>
+              <button type="button" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background font-label text-label-sm tabular-nums">6</button>
+              <button type="button" aria-label="Next page" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </nav>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

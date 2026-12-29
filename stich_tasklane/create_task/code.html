@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create task — Tasklane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#114B5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0C3A4A',
+        'primary-soft': '#E0EDF1',
+        'background': '#F4F7F8',
+        'surface': '#FFFFFF',
+        'on-surface': '#15242B',
+        'on-surface-muted': '#53646C',
+        'border': '#DCE4E7',
+        'outline': '#74858D',
+        'todo': '#45555D',
+        'todo-soft': '#E8EDEF',
+        'in-progress': '#1D4FB8',
+        'in-progress-soft': '#E4ECFB',
+        'in-review': '#855400',
+        'in-review-soft': '#FDF0D5',
+        'done': '#1B6B3A',
+        'done-soft': '#E1F3E7',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FBE8E6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <!-- Background Task List (dimmed by scrim) -->
+  <div aria-hidden="true" class="min-h-[1024px] flex flex-col bg-background select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar (64px) -->
+    <div class="h-[64px] bg-surface border-b border-border shrink-0">
+      <div class="max-w-[1280px] mx-auto px-xl h-full flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-xl">
+          <span class="font-headline text-headline-md text-on-surface">Tasklane</span>
+          <div class="flex items-center gap-xs">
+            <span class="inline-flex items-center h-[36px] px-[12px] rounded-md bg-primary-soft text-primary font-label text-label-md">Tasks</span>
+            <span class="inline-flex items-center h-[36px] px-[12px] rounded-md text-on-surface-muted font-label text-label-md">Event tracking</span>
+          </div>
+        </div>
+        <span class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-primary-soft text-primary font-label text-label-sm">DL</span>
+      </div>
+    </div>
+
+    <div class="flex-1 min-w-0 p-xl">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-md">
+          <span class="font-headline text-headline-lg text-on-surface">Tasks</span>
+          <div class="inline-flex items-center gap-sm h-[40px] px-md rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]">add</span>
+            <span>Create task</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <div class="w-[280px] h-[40px] px-[12px] rounded-md bg-surface border border-outline flex items-center text-body-md text-on-surface-muted">Search tasks</div>
+            <div class="h-[40px] px-[12px] rounded-md bg-surface border border-outline flex items-center text-body-md text-on-surface">Status</div>
+            <div class="h-[40px] px-[12px] rounded-md bg-surface border border-outline flex items-center text-body-md text-on-surface">Priority</div>
+            <div class="h-[40px] px-[12px] rounded-md bg-surface border border-outline flex items-center text-body-md text-on-surface">Assignee</div>
+          </div>
+          <div class="h-[40px] px-[12px] rounded-md bg-surface border border-outline flex items-center text-label-md text-on-surface">Due date</div>
+        </div>
+
+        <div class="bg-surface border border-border rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-border bg-background">
+                <th class="px-md py-[12px] font-label text-label-md text-on-surface-muted">Title</th>
+                <th class="px-md py-[12px] font-label text-label-md text-on-surface-muted">Status</th>
+                <th class="px-md py-[12px] font-label text-label-md text-on-surface-muted">Priority</th>
+                <th class="px-md py-[12px] font-label text-label-md text-on-surface-muted">Assignee</th>
+                <th class="px-md py-[12px] font-label text-label-md text-on-surface">Due date</th>
+                <th class="px-md py-[12px] font-label text-label-md text-on-surface-muted">Comments</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="h-[56px]">
+                <td class="px-md font-label text-label-md text-on-surface">Fix login redirect on expired session</td>
+                <td class="px-md"><span class="inline-flex px-[12px] py-xs rounded-full bg-in-progress-soft text-in-progress font-label text-label-sm">In progress</span></td>
+                <td class="px-md font-label text-label-sm text-error">Urgent</td>
+                <td class="px-md font-body text-body-md text-on-surface">Raka Pratama</td>
+                <td class="px-md font-body text-body-md text-on-surface-muted tabular-nums">4 Jan 2027</td>
+                <td class="px-md font-body text-body-md text-on-surface-muted tabular-nums">6</td>
+              </tr>
+              <tr class="h-[56px]">
+                <td class="px-md font-label text-label-md text-on-surface">Add pagination to task endpoint</td>
+                <td class="px-md"><span class="inline-flex px-[12px] py-xs rounded-full bg-in-review-soft text-in-review font-label text-label-sm">In review</span></td>
+                <td class="px-md font-label text-label-sm text-on-surface-muted">High</td>
+                <td class="px-md font-body text-body-md text-on-surface">Sari Wulandari</td>
+                <td class="px-md font-body text-body-md text-on-surface-muted tabular-nums">5 Jan 2027</td>
+                <td class="px-md font-body text-body-md text-on-surface-muted tabular-nums">3</td>
+              </tr>
+              <tr class="h-[56px]">
+                <td class="px-md font-label text-label-md text-on-surface">Write seed data for demo accounts</td>
+                <td class="px-md"><span class="inline-flex px-[12px] py-xs rounded-full bg-todo-soft text-todo font-label text-label-sm">To do</span></td>
+                <td class="px-md font-label text-label-sm text-on-surface-muted">Medium</td>
+                <td class="px-md font-body text-body-md text-on-surface">Bima Santoso</td>
+                <td class="px-md font-body text-body-md text-on-surface-muted tabular-nums">6 Jan 2027</td>
+                <td class="px-md font-body text-body-md text-on-surface-muted tabular-nums">0</td>
+              </tr>
+              <tr class="h-[56px]">
+                <td class="px-md font-label text-label-md text-on-surface">Validate comment length on the server</td>
+                <td class="px-md"><span class="inline-flex px-[12px] py-xs rounded-full bg-todo-soft text-todo font-label text-label-sm">To do</span></td>
+                <td class="px-md font-label text-label-sm text-on-surface-muted">Medium</td>
+                <td class="px-md font-body text-body-md text-on-surface">Raka Pratama</td>
+                <td class="px-md font-body text-body-md text-on-surface-muted tabular-nums">7 Jan 2027</td>
+                <td class="px-md font-body text-body-md text-on-surface-muted tabular-nums">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 45% On-Surface Scrim + 560px Create Task Dialog -->
+  <div class="fixed inset-0 z-40 bg-on-surface/45 flex items-center justify-center p-md">
+    <!-- COMPONENT: modal-standard -->
+    <div role="dialog" aria-modal="true" aria-labelledby="create-task-title" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="w-full max-w-[560px] bg-surface text-on-surface rounded-lg border border-border shadow-[0_16px_40px_rgba(21,36,43,0.20)] p-lg flex flex-col gap-lg">
+      <header class="flex items-center justify-between gap-md">
+        <h1 id="create-task-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Create task</h1>
+        <button type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-md text-on-surface-muted hover:bg-background hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form class="flex flex-col gap-md" novalidate>
+        <!-- Title (required + inline error) -->
+        <!-- COMPONENT: input-field-error -->
+        <div data-component-id="input-field-error" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <label for="task-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            Title <span class="text-error" aria-hidden="true">*</span>
+          </label>
+          <input id="task-title" type="text" required value placeholder="e.g. Fix login redirect on expired session" aria-invalid="true" aria-describedby="task-title-error" class="h-[40px] px-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-error placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 focus:border-error">
+          <span id="task-title-error" role="alert" class="inline-flex items-center gap-xs text-error">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Enter a title for this task.</span>
+          </span>
+        </div>
+
+        <!-- Description (multi-line) -->
+        <div class="flex flex-col gap-xs">
+          <label for="task-description" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Description</label>
+          <textarea id="task-description" rows="3" placeholder="Add context, steps to reproduce, or acceptance criteria..." class="w-full p-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary"></textarea>
+        </div>
+
+        <!-- Status & Priority side by side -->
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Status</span>
+            <select name="status" class="h-[40px] px-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+              <option value="todo" selected>To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="in_review">In review</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Priority</span>
+            <select name="priority" class="h-[40px] px-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Assignee & Due date side by side -->
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Assignee</span>
+            <select name="assignee" class="h-[40px] px-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+              <option value selected>Unassigned</option>
+              <option value="dewi">Dewi Lestari</option>
+              <option value="sari">Sari Wulandari</option>
+              <option value="raka">Raka Pratama</option>
+              <option value="bima">Bima Santoso</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Due date</span>
+            <input type="date" name="dueDate" class="h-[40px] px-[12px] rounded-md bg-surface text-on-surface font-body text-body-md border border-outline tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:border-primary">
+          </label>
+        </div>
+
+        <!-- Footer aligned right -->
+        <footer class="flex items-center justify-end gap-sm pt-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-[40px] px-md rounded-md bg-surface text-on-surface border border-border font-label text-label-md hover:bg-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-md">Cancel</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center h-[40px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-md">Create task</span>
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+
+</body></html>
