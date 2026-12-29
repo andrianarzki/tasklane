@@ -1,0 +1,7 @@
+dist
+.next
+.data
+stich_tasklane
+*.md
+package-lock.json
+next-env.d.ts

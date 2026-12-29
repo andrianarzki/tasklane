@@ -1,0 +1,26 @@
+# Optional: runs both databases with the same ports and logins as .env.example.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tasklane
+      POSTGRES_PASSWORD: tasklane
+      POSTGRES_DB: tasklane
+      POSTGRES_INITDB_ARGS: '--locale-provider=icu --icu-locale=und'
+    ports: ['127.0.0.1:5433:5432']
+    volumes: ['postgres-data:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tasklane']
+      interval: 5s
+      retries: 10
+  mongo:
+    image: mongo:8
+    ports: ['127.0.0.1:27017:27017']
+    volumes: ['mongo-data:/data/db']
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+volumes:
+  postgres-data:
+  mongo-data:
