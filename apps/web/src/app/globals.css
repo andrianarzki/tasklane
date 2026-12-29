@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+/* Values come from DESIGN.md. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-primary: #114b5f;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #0c3a4a;
+  --color-primary-soft: #e0edf1;
+  --color-background: #f4f7f8;
+  --color-surface: #ffffff;
+  --color-on-surface: #15242b;
+  --color-muted: #53646c;
+  --color-border: #dce4e7;
+  --color-outline: #74858d;
+  --color-todo: #45555d;
+  --color-todo-soft: #e8edef;
+  --color-in-progress: #1d4fb8;
+  --color-in-progress-soft: #e4ecfb;
+  --color-in-review: #855400;
+  --color-in-review-soft: #fdf0d5;
+  --color-done: #1b6b3a;
+  --color-done-soft: #e1f3e7;
+  --color-error: #b3261e;
+  --color-error-hover: #8f1d17;
+  --color-error-soft: #fbe8e6;
+
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 600;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-menu: 0 4px 12px rgb(21 36 43 / 0.12);
+  --shadow-dialog: 0 16px 40px rgb(21 36 43 / 0.2);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-body-md text-on-surface antialiased;
+  }
+  button:not(:disabled),
+  [role='menuitem'],
+  [role='menuitemcheckbox'],
+  [role='menuitemradio'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
